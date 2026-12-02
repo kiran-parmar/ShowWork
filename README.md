@@ -2,9 +2,23 @@
 
 **A data-analysis agent that shows its work.**
 
-Ask a question about your CSV data in plain English. ShowWork's agent plans the analysis, writes and runs SQL, and builds charts and a summary. You can inspect every step, approve risky actions, and steer the agent mid-run.
+![ShowWork answering "Which region grew fastest last year, and did partner discounts play a role?": the timeline fills in with each step, its SQL and results, then the answer](docs/media/showwork-demo.gif)
 
-> Status: Day 2. The agent answers questions with read-only SQL, streaming every step live to an inspectable timeline. Plan approval, approval gates and steering come next.
+*One real run on Claude Haiku: about 20 seconds and $0.002.*
+
+Ask a question about your CSV data in plain English. ShowWork's agent explores the tables, writes and runs SQL, and answers with figures taken from its query results. Every step streams live to a timeline you can inspect: why the agent ran each query, the exact SQL, the rows it got back, and the time, tokens and cost of each model call.
+
+**Working now**
+- An agent loop with three read-only tools: list tables, describe a table, run a query
+- A SQL safety guard: only single SELECT statements over the loaded tables, with no file access (16 tests)
+- A live timeline: reasoning summaries, a step card for each query with its purpose, SQL and results, and the final answer with run totals
+- Clear recovery when a run is lost, for example when the server restarts mid-run
+
+**Coming next**
+- Plan before acting: the agent proposes a plan you can edit and approve
+- Charts in step cards
+- A saved event log, so past runs can be replayed
+- Approval gates before any action that changes data, and steering mid-run
 
 ## Run it locally
 
