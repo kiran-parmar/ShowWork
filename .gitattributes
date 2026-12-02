@@ -1,0 +1,15 @@
+# Store and check out text files with LF line endings on every OS.
+# Avoids Windows "LF will be replaced by CRLF" warnings and noisy whole-file diffs.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files: never touch
+*.png binary
+*.jpg binary
+*.ico binary
+*.duckdb binary
+*.docx binary

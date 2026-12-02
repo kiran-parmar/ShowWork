@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.log
+
+# Personal job-search files: never commit
+_career/
+
+# Uploaded datasets and local databases
+server/data/uploads/
+*.duckdb
+*.sqlite
